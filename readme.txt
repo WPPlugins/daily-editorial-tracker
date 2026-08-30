@@ -4,7 +4,7 @@ Tags: editorial, publishing, posts, reports, newsroom
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,10 @@ No. All report data stays in your WordPress installation.
 1. Editorial report with date, status, and author-goal filters.
 
 == Changelog ==
+
+= 1.1.2 =
+* Added Brazilian Portuguese and Spanish translation files.
+* Added a POT template to support future translations.
 
 = 1.1.1 =
 * Moved the report page under the WordPress Tools menu for better admin hierarchy integration.

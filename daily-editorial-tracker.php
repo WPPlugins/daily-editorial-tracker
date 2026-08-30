@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name: Daily Editorial Tracker
- * Plugin URI: https://github.com/devlailson/controle-editorial-diario
+ * Plugin URI: https://github.com/devlailson/daily-editorial-tracker
  * Description: Track daily editorial activity by author, date range, post status, goals, and CSV reports.
- * Version: 1.1.1
+ * Version: 1.1.2
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Tested up to: 7.1
@@ -12,19 +12,32 @@
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: daily-editorial-tracker
+ * Domain Path: /languages
  */
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-define('DAILY_EDITORIAL_TRACKER_VERSION', '1.1.1');
+define('DAILY_EDITORIAL_TRACKER_VERSION', '1.1.2');
 define('DAILY_EDITORIAL_TRACKER_PLUGIN_URL', plugin_dir_url(__FILE__));
 
+add_action('init', 'daily_editorial_tracker_load_textdomain');
 add_action('admin_menu', 'daily_editorial_tracker_add_admin_menu');
 add_action('admin_enqueue_scripts', 'daily_editorial_tracker_admin_assets');
 add_action('admin_post_daily_editorial_tracker_export_csv', 'daily_editorial_tracker_export_csv');
 add_action('wp_dashboard_setup', 'daily_editorial_tracker_register_dashboard_widget');
+
+/**
+ * Load the translation files bundled with the plugin.
+ */
+function daily_editorial_tracker_load_textdomain() {
+    load_plugin_textdomain(
+        'daily-editorial-tracker',
+        false,
+        dirname(plugin_basename(__FILE__)) . '/languages'
+    );
+}
 
 function daily_editorial_tracker_add_admin_menu() {
     add_management_page(
